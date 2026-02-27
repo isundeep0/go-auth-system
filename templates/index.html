@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auth System</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Welcome Back</h2>
+
+        <form>
+            <div class="input-group">
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>New here? <a href="/register">Create an account</a></p>
+        </div>
+    </div>
+</div>
+
+{{if .Success}}
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <p>Registration Successful 🎉</p>
+        <div class="timer-bar"></div>
+    </div>
+</div>
+{{end}}
+
+<script>
+    window.onload = function() {
+        const popup = document.getElementById("popup");
+        if (popup) {
+            setTimeout(() => {
+                popup.style.opacity = "0";
+                setTimeout(() => popup.remove(), 500);
+            }, 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
